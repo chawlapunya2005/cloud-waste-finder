@@ -68,10 +68,10 @@ const getRecommendations = asyncHandler(async (req, res) => {
 const updateRecommendationStatus = asyncHandler(async (req, res) => {
   const { status } = req.body;
 
-  if (!['Accepted', 'Ignored'].includes(status)) {
+    if (!['Pending', 'Accepted', 'Ignored'].includes(status)) {
     return res
       .status(400)
-      .json({ message: 'Status must be Accepted or Ignored' });
+      .json({ message: 'Status must be Pending, Accepted or Ignored' });
   }
 
   const recommendation = await Recommendation.findById(req.params.id);

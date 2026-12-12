@@ -115,19 +115,27 @@ function Recommendations() {
                 <td>{item.action}</td>
                 <td>{formatMoney(item.estimatedSaving)}</td>
                 <td><span className={`badge ${item.status}`}>{item.status}</span></td>
-                <td className="actions">
-                  {item.status !== 'Accepted' && (
-                    <button type="button" onClick={() => handleStatus(item._id, 'Accepted')}>
-                      Accept
-                    </button>
-                  )}
-                  {item.status !== 'Ignored' && (
+                                <td className="actions">
+                  {item.status === 'Pending' ? (
+                    <>
+                      <button type="button" onClick={() => handleStatus(item._id, 'Accepted')}>
+                        Accept
+                      </button>
+                      <button
+                        type="button"
+                        className="secondary"
+                        onClick={() => handleStatus(item._id, 'Ignored')}
+                      >
+                        Ignore
+                      </button>
+                    </>
+                  ) : (
                     <button
                       type="button"
                       className="secondary"
-                      onClick={() => handleStatus(item._id, 'Ignored')}
+                      onClick={() => handleStatus(item._id, 'Pending')}
                     >
-                      Ignore
+                      Undo
                     </button>
                   )}
                 </td>
