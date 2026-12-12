@@ -24,15 +24,20 @@ const runAnalysis = asyncHandler(async (req, res) => {
     }
 
     // Problem server with no suggestion yet: create one
-    if (!existing) {
-      await Recommendation.create({
-        server: server._id,
-        serverName: server.name,
-        label: result.label,
-        action: result.action,
-        estimatedSaving: result.estimatedSaving,
-      });
-      created++;
+        if (!existing) {
+      try {
+        await Recommendation.create({
+          server: server._id,
+          serverName: server.name,
+          label: result.label,
+          action: result.action,
+          estimatedSaving: result.estimatedSaving,
+        });
+        created++;
+      } catch (err) {
+        // 11000 = duplicate key: another request created it a moment ago
+        if (err.code !== 11000) throw err;
+      }
     } else if (existing.status === 'Pending') {
       // Still pending: refresh it with the latest numbers
       existing.serverName = server.name;
