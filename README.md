@@ -15,6 +15,9 @@ Companies often pay for cloud servers that nobody uses, or that are much bigger 
 - **Recommendations:** each problem server gets one recommendation with a suggested action and an estimated monthly saving.
 - **Decision tracking:** a recommendation can be Accepted, Ignored, or moved back to Pending with Undo. Decisions are kept when the analysis is run again.
 - **Dashboard:** total monthly cost, potential savings (still pending), savings accepted so far, server counts by health, and cost per team.
+- **Search and filters** on the Servers page (by name or team, and by health: Idle, Oversized, Healthy).
+- **Dashboard chart:** monthly cost per team as a bar chart, with each team's share of the total spend.
+- **Light and dark theme** toggle.
 - **Filters** on the recommendations page (All / Pending / Accepted / Ignored).
 - **Seed script** that loads 8 sample servers for a quick demo.
 
@@ -34,7 +37,7 @@ The thresholds and the 50% figure live in `backend/src/config/analysisRules.js`.
 
 - **MongoDB** (Atlas) with **Mongoose**
 - **Express.js** and **Node.js**
-- **React** (Vite), React Router, Axios
+- **React** (Vite), React Router, Axios, Recharts
 - **Jest** and **Supertest** for tests
 - dotenv, cors, nodemon
 
@@ -107,7 +110,7 @@ Errors return JSON: `400` with an `errors` list for validation problems, `404` f
 
 ## Setup and installation
 
-You need Node.js 18 or newer and a free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster.
+You need a recent version of Node.js (developed with v24) and a free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster.
 
 ```bash
 git clone https://github.com/chawlapunya2005/cloud-waste-finder.git
